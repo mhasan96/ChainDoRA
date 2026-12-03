@@ -17,14 +17,14 @@
 
 ## Overview
 
-ChainDoRA retains DoRA's magnitude-direction decomposition while replacing its dense low-rank directional factors with factors derived from a connected Tensor-Train (TT) chain. The **adapter boundary rank r** and **internal TT rank ρ** control different aspects of the update: the former bounds the directional update rank, while the latter controls the parameter cost and capacity of the factor construction.
+ChainDoRA reduces the trainable parameters needed to fine-tune a language model. It keeps DoRA's separation of weight magnitude and direction, but represents the directional factors as a connected Tensor-Train (TT) chain. The **adapter rank r** limits the rank of the directional update, while the **internal TT rank ρ** controls the size and capacity of the factorization.
 
-**Research status:** preprint; peer-reviewed acceptance is not claimed. This is Mehedi Hasan's paper-companion repository. It documents the joint work and preserves a link to [Ashfak Yeafi's existing Chain-DoRA repository](https://github.com/AshfakYeafi/Chain-DoRA); it does not replace or mirror that repository's implementation.
+**Research status:** preprint. This repository documents our joint work. See [Ashfak Yeafi's Chain-DoRA repository](https://github.com/AshfakYeafi/Chain-DoRA) for the related implementation.
 
 ## Method
 
 1. Keep the pretrained weight frozen and initialize a trainable row-wise magnitude vector.
-2. Factorize input and output dimensions into small physical modes.
+2. Split the input and output dimensions into smaller tensor dimensions.
 3. Connect input-side and output-side TT cores through a bond of rank **r**.
 4. Contract those cores into A_TT and B_TT, then use their product in the DoRA directional update.
 5. Optimize the TT cores and magnitude parameters; merge the adapted weights for evaluation.
@@ -76,11 +76,11 @@ The primary ChainDoRA configuration uses **5,346,816 trainable parameters**, com
 
 *Figure 5: per-benchmark adapter-placement results.*
 
-The paper also analyzes parameter counts for Qwen2.5, Mistral, Phi-3, OPT, and Falcon configurations spanning approximately 3B-72B parameters. **That analysis is configuration-only:** it does not train those models or establish downstream accuracy gains on them.
+The paper also analyzes parameter counts for Qwen2.5, Mistral, Phi-3, OPT, and Falcon configurations spanning approximately 3B-72B parameters. These are parameter-count calculations; those models were not trained or evaluated in the study.
 
 ## Scope
 
-The downstream experiments use one pretrained backbone and a fixed adaptation pool. The reported gains describe this controlled setting, not general superiority over LoRA/DoRA or state-of-the-art commonsense reasoning. Additional model families, larger datasets, seed replication, and contraction-kernel timing remain important extensions.
+The accuracy results come from LLaMA-7B and one fixed training set. Testing more model families, larger datasets, and multiple random seeds would help assess how well the findings generalize. Training speed and the cost of TT contractions also need direct measurement.
 
 ## Code availability
 
