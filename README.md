@@ -5,7 +5,7 @@
 
 **Ashfak Yeafi · Mehedi Hasan · Md Khairul Islam**
 
-[Paper PDF](paper/paper.pdf) · [Preprint](https://doi.org/10.13140/RG.2.2.25941.18402) · [Collaborator repository](https://github.com/AshfakYeafi/Chain-DoRA) · [Results](#reported-results)
+[Paper PDF](paper/paper.pdf) · [Preprint](https://doi.org/10.13140/RG.2.2.25941.18402) · [Collaborator repository](https://github.com/AshfakYeafi/Chain-DoRA) · [Results](#results)
 
 **5.35M trainable parameters · 72.30% seven-task average · 90.62% parameter reduction vs. DoRA**
 
@@ -13,7 +13,7 @@
 
 ![ChainDoRA magnitude-direction adaptation and connected Tensor-Train construction](assets/architecture.png)
 
-*Figure 1 from the accompanying paper.*
+*Weight magnitude and direction adaptation with Tensor-Train factors.*
 
 ## Overview
 
@@ -50,9 +50,9 @@ ChainDoRA reduces the trainable parameters needed to fine-tune a language model.
 
 The seven benchmarks contain **12,377 evaluation examples** in total. The headline average is the **unweighted mean of the seven task accuracies**, not pooled example accuracy. Training and evaluation settings are matched across the primary LoRA, DoRA, and ChainDoRA comparisons.
 
-## Reported results
+## Results
 
-All results are reported in the accompanying paper and have not been independently rerun for this repository. Values are accuracy in percent.
+Accuracy is shown as a percentage. All three methods use the same training and evaluation settings.
 
 | Method | Trainable parameters | BoolQ | PIQA | SocialIQA | WinoGrande | ARC-E | ARC-C | OBQA | Average |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -76,7 +76,7 @@ The primary ChainDoRA configuration uses **5,346,816 trainable parameters**, com
 
 *Figure 5: per-benchmark adapter-placement results.*
 
-The paper also analyzes parameter counts for Qwen2.5, Mistral, Phi-3, OPT, and Falcon configurations spanning approximately 3B-72B parameters. These are parameter-count calculations; those models were not trained or evaluated in the study.
+We also calculate parameter counts for Qwen2.5, Mistral, Phi-3, OPT, and Falcon configurations spanning approximately 3B-72B parameters. These are parameter-count calculations; those models were not trained or evaluated in the study.
 
 ## Scope
 
@@ -84,12 +84,12 @@ The accuracy results come from LLaMA-7B and one fixed training set. Testing more
 
 ## Code availability
 
-**Code will be available upon acceptance of the paper.** This companion repository currently provides the paper, figures, and results documentation. Follow the [collaborator repository](https://github.com/AshfakYeafi/Chain-DoRA) for the related project location.
+**Code will be available upon acceptance of the paper.** See the [collaborator repository](https://github.com/AshfakYeafi/Chain-DoRA) for the related implementation.
 
 ## Reference
 
 Ashfak Yeafi, Mehedi Hasan, and Md Khairul Islam. *ChainDoRA: Tensor-Train Factorized Weight-Decomposed Low-Rank Adaptation for Parameter-Efficient LLM Fine-Tuning*. Preprint, 2026. [DOI](https://doi.org/10.13140/RG.2.2.25941.18402).
 
-See [figure provenance](assets/README.md). Pretrained models and benchmark datasets retain their original access and license requirements.
+See [figures](assets/README.md). Pretrained models and benchmark datasets retain their original access and license requirements.
 
 [Research profile](https://github.com/mhasan96) · [Website](https://sites.google.com/view/i-am-mehedi) · [Contact](mailto:hasanme1@msu.edu)
